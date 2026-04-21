@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native"
+import Card from "./src/Card";
 
 
 export default function App() {
@@ -16,9 +17,9 @@ export default function App() {
     setName("");
     setNumber("");
   }
-const handleDelete = (id) => {
-  setContact(contact.filter(item => item && item.id !== id));
-};
+  const handleDelete = (id) => {
+    setContact(contact.filter(item => item && item.id !== id));
+  };
   return (
     <View style={{ backgroundColor: "black", height: '100%', width: '100%', padding: 24, paddingTop: 64, gap: 24 }}>
       <Text style={{ fontSize: 24, color: 'white', alignSelf: 'center' }}>
@@ -48,20 +49,12 @@ const handleDelete = (id) => {
       <Text style={{ fontSize: 16, color: "white", alignSelf: 'flex-start', marginTop: 24 }}>
         Your Listings
       </Text>
-      <ScrollView style={{ width: '100%', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 24,padding:20,paddingTop:24 }}>
+      <ScrollView style={{ width: '100%', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 24, padding: 20, paddingTop: 24 }}>
         {
           contact && contact.length > 0 ? (
             contact.map((item, idx) => (
-              <View key={idx} style={{flexDirection:'row',justifyContent:'space-between',height:60,backgroundColor:'white',borderRadius:24,padding:12,marginBottom:24}}>
-                <View>
-                  <Text style={{fontSize:16}}>{item.name}</Text>
-                  <Text style={{fontSize:12,color:'grey'}}>{item.number}</Text>
-                </View>
-                <TouchableOpacity onPress={() => handleDelete(item.id)} style={{backgroundColor:'#fc4949',paddingHorizontal:12,alignItems:'center',justifyContent:'center',borderRadius:100}}>
-                  <Text style={{color:'white'}}>
-                    Delete
-                  </Text>
-                </TouchableOpacity>
+              <View>
+                <Card item={item} onPress={() => handleDelete(item.id)} />
               </View>
             ))
           ) : (
